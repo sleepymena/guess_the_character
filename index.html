@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f5f7">
+<title>Guess the Character — Pop culture guessing game</title>
+<meta name="description" content="Guess characters from anime, games, movies, cartoons, TV, books and comics. Play a friendly two-player duel.">
+<link rel="stylesheet" href="style.css?v=brand-lockup-2">
+<script defer src="characters.js?v=classic-trim-1"></script>
+<script defer src="game.js?v=mena-special-4"></script>
+</head>
+<body>
+<header class="top">
+ <div class="brand-lockup">
+  <img class="masthead-art" src="assets/user-mascot-final.png" alt="" width="2048" height="2048">
+  <div class="brand">
+   <div class="wordmark">Guess the <span>Character</span></div>
+   <div class="subtitle">The character guessing game</div>
+  </div>
+ </div>
+ <div class="top-actions">
+  <div class="catalog"><strong id="total">878</strong> characters <span class="mini-dot">·</span> <span id="franchises">249</span> worlds</div>
+  <div class="header-buttons"><button class="quiet" id="help" aria-label="How to play">How to play</button><button class="quiet reset" id="reset">New game</button></div>
+ </div>
+</header>
+<main>
+ <div class="layout">
+  <section class="game" aria-label="Game">
+   <section class="panel players" id="players">
+    <div class="sectionhead"><h2>Scoreboard</h2><button class="linkish" id="edit">Edit players</button></div>
+    <div id="scorecards" role="group" aria-label="Choose active player"></div>
+    <div class="scorefoot"><span id="turns">0 rounds played</span><button class="linkish" id="history-open">History</button></div>
+   </section>
+   <div class="game-top"><div id="round" class="round-label">ROUND 1</div><div id="turn" class="turn-label"><span class="turn-dot"></span> Player 1's turn</div></div>
+   <div id="play-card" class="play-card">
+    <div class="card-top"><div class="mystery-icon" aria-hidden="true"><span>?</span></div><div class="cardheading" id="cardheading"><h1>Mystery guest</h1><p>Read the clues and make your guess.</p></div><div class="point-chip" id="points"><b>1</b><span>POINT</span></div></div>
+    <div class="hint-options" id="hint-options">
+      <button class="clue-toggle" id="clue-toggle" type="button" aria-pressed="false" aria-controls="hints"><span>Clue only</span><span class="toggle-track" aria-hidden="true"></span></button>
+    </div>
+    <div id="hints" class="hints" aria-live="polite"></div>
+    <div id="guess-controls" class="reveal-controls">
+      <button class="primary" id="show-answer" type="button">Reveal answer</button>
+    </div>
+    <div id="answer-box" class="answer-box" hidden></div>
+    <div id="empty-box" class="empty-box" hidden></div>
+   </div>
+   <div class="game-bottom"><button class="linkish" id="shuffle-history">Clear used characters</button></div>
+  </section>
+  <aside class="side">
+   <section class="panel filters">
+    <div class="sectionhead"><h2>Choose your pool</h2><button class="linkish" id="clear">Reset</button></div>
+    <label for="medium">Medium</label><select id="medium"></select>
+    <label for="series">Series / franchise</label><select id="series"></select>
+    <div class="two"><div><label for="role">Role</label><select id="role"></select></div><div><label for="gender">Gender</label><select id="gender"></select></div></div>
+    <div class="pool"><div><span class="pool-num" id="matches">878</span> matching<span class="left" id="remaining">878 unseen</span></div></div>
+    <label class="check"><input id="skip" type="checkbox"> <span>Skip repeats</span></label>
+    <p class="small">Filters apply to your next character.</p>
+   </section>
+  </aside>
+ </div>
+</main>
+<dialog id="settings"><div class="dialog-head"><h2>Who's playing?</h2><button class="x" data-close="settings" aria-label="Close">×</button></div><label for="p1">Player 1</label><input id="p1" maxlength="24" placeholder="Player 1"><label for="p2" id="p2label">Player 2</label><input id="p2" maxlength="24" placeholder="Player 2"><label class="check"><input type="checkbox" id="solo"> Solo mode</label><button class="primary full" id="saveplayers">Save players</button></dialog>
+<dialog id="instructions"><div class="dialog-head"><h2>How to play</h2><button class="x" data-close="instructions" aria-label="Close">×</button></div><p>All four hints are visible by default. Turn on Clue only to hide the medium, role, gender and series. Say your guess aloud, then reveal the answer.</p><div class="rules"><div><b>Correct guess</b><span>+1 point</span></div><div><b>Incorrect</b><span>0 points</span></div></div><p>Tap a player in the scoreboard to select them. All points go to the selected player, who stays active until you select someone else. Mark the guess correct or incorrect, then move on to the next character.</p><p>To play with someone new, open History and clear history &amp; scores. Choose whether to keep excluding seen characters or reset the whole character pool.</p><button class="primary full" data-close="instructions">Let's play</button></dialog>
+<dialog id="history"><div class="dialog-head"><h2>Round history</h2><button class="x" data-close="history" aria-label="Close">×</button></div><button class="outline history-clear" type="button" id="history-clear">Clear history &amp; scores</button><div id="history-list"></div><button class="outline full" data-close="history">Close</button></dialog>
+<dialog id="restart-dialog" aria-labelledby="restart-title" aria-describedby="restart-description">
+  <div class="dialog-head"><h2 id="restart-title">Start a new game?</h2><button class="x" data-close="restart-dialog" aria-label="Close">×</button></div>
+  <p id="restart-description">Both options clear the scoreboard, reset round history and start a new round. Your player names and filters stay.</p>
+  <div class="restart-options">
+    <button class="restart-option keep-seen" id="restart-keep" type="button"><strong>Keep playing with unseen characters</strong><span id="restart-seen-copy">Keep previously shown characters excluded.</span></button>
+    <button class="restart-option" id="restart-all" type="button"><strong>Start completely fresh</strong><span>Return previously shown characters to the pool.</span></button>
+  </div>
+  <button class="linkish restart-cancel" type="button" data-close="restart-dialog">Cancel</button>
+</dialog>
+<dialog id="confirm-dialog"><div class="dialog-head"><h2 id="confirm-title">Start a new game?</h2><button class="x" data-close="confirm-dialog" aria-label="Close">×</button></div><p id="confirm-copy"></p><div class="confirm-actions"><button class="outline" data-close="confirm-dialog">Cancel</button><button class="primary" id="confirm-yes">Confirm</button></div></dialog>
+</body>
+</html>
