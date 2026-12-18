@@ -18,7 +18,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 [hidden]{display:none!important}
 h1,h2,p{margin:0}
 .top{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:17px 28px 16px;border-bottom:1px solid #dcdce2}
-.brand-lockup{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-lockup{display:flex;align-items:center;gap:22px;min-width:0}
 .brand{min-width:0}
 .wordmark{font-family:"Cast Marker",Nunito,sans-serif;font-size:clamp(2.6rem,4.65vw,4.1rem);font-weight:700;letter-spacing:.02em;line-height:.98;white-space:nowrap;text-transform:uppercase}
 .wordmark span{color:var(--blue);display:inline-block;font-size:1.07em;-webkit-text-stroke:.032em currentColor}
@@ -113,11 +113,15 @@ select{appearance:none;padding-right:30px;background-image:url("data:image/svg+x
 .hints.clue-only .clue-row{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px;min-height:100px}
 .hints.clue-only .hint-title{justify-self:start;min-width:64px}
 .hints.clue-only .hint-content{font-size:1.12rem;line-height:1.55}
-.reveal-controls{display:flex;margin-top:18px}
+.reveal-controls{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;margin-top:18px;align-items:stretch}
+.reveal-controls input:not([type=checkbox]){font-size:1rem;padding:13px 15px;border-radius:12px;border-color:#c7c0d2;background:#fff}
+.reveal-controls input::placeholder{color:#777481;opacity:.85}
+.reveal-controls input[aria-invalid="true"]{border-color:#b65b6f}
+.guess-feedback{grid-column:1/-1;font-size:.88rem;font-weight:700;color:#963d54;margin:0 2px}
 .primary{display:inline-block;font-size:1rem;line-height:1.3;font-weight:700;color:#fff;padding:13px 20px;border:1px solid var(--primary);border-radius:12px;background:var(--primary);box-shadow:0 3px 8px rgba(0,102,204,.14)}
 .primary:hover{background:var(--primary-hover);border-color:var(--primary-hover)}
 .primary:active{box-shadow:0 1px 3px rgba(0,102,204,.13)}
-.reveal-controls .primary{width:100%;padding:15px 18px}
+.reveal-controls .primary,.reveal-controls .outline{padding:13px 20px;white-space:nowrap}
 .outline{font-size:1rem;font-weight:700;padding:13px 17px;background:var(--white);border:1px solid #ccd0db;border-radius:12px}
 .outline:hover{background:#eff3f8}
 .game-bottom{display:flex;justify-content:flex-end;gap:10px;margin:15px 2px 0}
@@ -165,7 +169,7 @@ dialog .check{margin-top:16px}
 @media(max-width:1000px){
  .top{grid-template-columns:minmax(0,1fr) auto;gap:13px;padding:20px 22px 18px}
  .wordmark{font-size:clamp(2rem,4.6vw,3.5rem)}
- .brand-lockup{gap:10px}
+ .brand-lockup{gap:18px}
  .masthead-art{width:128px;height:128px;margin-left:-14px}
  main{padding:20px 22px 30px}
  .layout{grid-template-columns:minmax(0,1fr) 270px;gap:17px}
@@ -185,7 +189,7 @@ dialog .check{margin-top:16px}
  .wordmark{font-size:clamp(1.75rem,8.5vw,2.9rem);letter-spacing:.02em}
  .wordmark span{display:block}
  .subtitle{font-size:.79rem;margin-top:8px}
- .brand-lockup{gap:7px}
+ .brand-lockup{gap:12px}
  .masthead-art{width:clamp(80px,24vw,120px);height:auto;aspect-ratio:1;margin-left:-9px}
  .top-actions{gap:8px;margin-top:5px;flex-wrap:wrap}
  .catalog{font-size:.74rem}
@@ -212,9 +216,12 @@ dialog .check{margin-top:16px}
  .hint-options{margin:-4px 0 10px}
  .hints.clue-only .clue-row{padding:13px;gap:9px}
  .hints.clue-only .hint-content{font-size:1.02rem}
- .reveal-controls{margin-top:15px}
+ .reveal-controls{margin-top:15px;gap:7px}
+ .reveal-controls input:not([type=checkbox]){font-size:.9rem;padding:11px 10px}
+ .reveal-controls .primary,.reveal-controls .outline{font-size:.9rem;padding:11px 12px}
  .panel.filters{padding:16px}
 }
+@media(max-width:390px){.reveal-controls{grid-template-columns:1fr 1fr}.reveal-controls input{grid-column:1/-1}}
 @media(max-width:350px){.wordmark{font-size:1.7rem}.cardheading h1{font-size:1.85rem}.mystery-icon{width:38px}.hint-row{grid-template-columns:84px minmax(0,1fr)}.hint-content{font-size:.87rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 

@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#f5f5f7">
 <title>Guess the Character — Pop culture guessing game</title>
 <meta name="description" content="Guess characters from anime, games, movies, cartoons, TV, books and comics. Play a friendly two-player duel.">
-<link rel="stylesheet" href="style.css?v=brand-lockup-2">
+<link rel="stylesheet" href="style.css?v=guess-input-1">
 <script defer src="characters.js?v=classic-trim-1"></script>
-<script defer src="game.js?v=mena-special-4"></script>
+<script defer src="game.js?v=guess-input-1"></script>
 </head>
 <body>
 <header class="top">
@@ -39,9 +39,12 @@
       <button class="clue-toggle" id="clue-toggle" type="button" aria-pressed="false" aria-controls="hints"><span>Clue only</span><span class="toggle-track" aria-hidden="true"></span></button>
     </div>
     <div id="hints" class="hints" aria-live="polite"></div>
-    <div id="guess-controls" class="reveal-controls">
-      <button class="primary" id="show-answer" type="button">Reveal answer</button>
-    </div>
+    <form id="guess-controls" class="reveal-controls" autocomplete="off">
+      <input id="guess-input" name="guess" type="text" placeholder="Type a guess..." aria-label="Type a guess" maxlength="120" spellcheck="false" autocomplete="off">
+      <button class="primary" id="submit-guess" type="submit">Guess</button>
+      <button class="outline" id="show-answer" type="button">Reveal</button>
+      <p id="guess-feedback" class="guess-feedback" role="status" hidden></p>
+    </form>
     <div id="answer-box" class="answer-box" hidden></div>
     <div id="empty-box" class="empty-box" hidden></div>
    </div>
@@ -61,7 +64,7 @@
  </div>
 </main>
 <dialog id="settings"><div class="dialog-head"><h2>Who's playing?</h2><button class="x" data-close="settings" aria-label="Close">×</button></div><label for="p1">Player 1</label><input id="p1" maxlength="24" placeholder="Player 1"><label for="p2" id="p2label">Player 2</label><input id="p2" maxlength="24" placeholder="Player 2"><label class="check"><input type="checkbox" id="solo"> Solo mode</label><button class="primary full" id="saveplayers">Save players</button></dialog>
-<dialog id="instructions"><div class="dialog-head"><h2>How to play</h2><button class="x" data-close="instructions" aria-label="Close">×</button></div><p>All four hints are visible by default. Turn on Clue only to hide the medium, role, gender and series. Say your guess aloud, then reveal the answer.</p><div class="rules"><div><b>Correct guess</b><span>+1 point</span></div><div><b>Incorrect</b><span>0 points</span></div></div><p>Tap a player in the scoreboard to select them. All points go to the selected player, who stays active until you select someone else. Mark the guess correct or incorrect, then move on to the next character.</p><p>To play with someone new, open History and clear history &amp; scores. Choose whether to keep excluding seen characters or reset the whole character pool.</p><button class="primary full" data-close="instructions">Let's play</button></dialog>
+<dialog id="instructions"><div class="dialog-head"><h2>How to play</h2><button class="x" data-close="instructions" aria-label="Close">×</button></div><p>All four hints are visible by default. Turn on Clue only to hide the medium, role, gender and series. Type a character name and select Guess, or say your guess aloud and select Reveal. Incorrect typed guesses can be retried.</p><div class="rules"><div><b>Correct guess</b><span>+1 point</span></div><div><b>Incorrect</b><span>0 points</span></div></div><p>Tap a player in the scoreboard to select them. All points go to the selected player, who stays active until you select someone else. Correct typed guesses earn a point automatically. If you reveal the answer, mark your spoken guess correct or incorrect, then move on to the next character.</p><p>To play with someone new, open History and clear history &amp; scores. Choose whether to keep excluding seen characters or reset the whole character pool.</p><button class="primary full" data-close="instructions">Let's play</button></dialog>
 <dialog id="history"><div class="dialog-head"><h2>Round history</h2><button class="x" data-close="history" aria-label="Close">×</button></div><button class="outline history-clear" type="button" id="history-clear">Clear history &amp; scores</button><div id="history-list"></div><button class="outline full" data-close="history">Close</button></dialog>
 <dialog id="restart-dialog" aria-labelledby="restart-title" aria-describedby="restart-description">
   <div class="dialog-head"><h2 id="restart-title">Start a new game?</h2><button class="x" data-close="restart-dialog" aria-label="Close">×</button></div>

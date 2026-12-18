@@ -141,7 +141,30 @@ function render(){
   if(state.revealed)renderAnswer();else $('answer-box').replaceChildren();
   persist();
 }
+function clearGuessFeedback(){
+  $('guess-feedback').hidden=true;$('guess-feedback').textContent='';
+  $('guess-input').removeAttribute('aria-invalid');
+}
+function clearGuess(){
+  $('guess-input').value='';clearGuessFeedback();
+}
+const normalizeGuess=value=>String(value).normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]/gu,'');
+function submitGuess(event){
+  event.preventDefault();
+  const c=current();if(!c||state.revealed||state.finalized)return;
+  const input=$('guess-input');
+  const guess=normalizeGuess(input.value);
+  if(!guess){input.focus();return;}
+  const accepted=[c.name,...(c.aliases||[])].map(normalizeGuess);
+  if(accepted.includes(guess)){clearGuess();finalize(true);return;}
+  $('guess-feedback').textContent='Not quite. Try again!';
+  $('guess-feedback').hidden=false;
+  input.setAttribute('aria-invalid','true');input.focus();input.select();
+}
+$('guess-controls').addEventListener('submit',submitGuess);
+$('guess-input').addEventListener('input',clearGuessFeedback);
 function draw(){
+  clearGuess();
   const pool=eligible();
   state.current=pool.length?pool[Math.floor(Math.random()*pool.length)].id:null;
   if(state.current&&!state.seen.includes(state.current))state.seen.push(state.current);
@@ -162,7 +185,7 @@ $('clue-toggle').addEventListener('click',()=>{
   renderHints();
   persist();
 });
-$('show-answer').addEventListener('click',()=>{if(current()&&!state.revealed){state.revealed=true;render();}});
+$('show-answer').addEventListener('click',()=>{if(current()&&!state.revealed){clearGuess();state.revealed=true;render();}});
 for(const id of ['medium','series','role','gender']){
   $(id).addEventListener('change',()=>{
     state.filters[id]=$(id).value;

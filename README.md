@@ -18,9 +18,10 @@
 ## How to play
 
 1. Pick a character pool and select the player whose turn it is.
-2. Read the clues and make your guess aloud.
-3. Reveal the answer and mark the guess correct or incorrect.
-4. Earn **one point** for a correct guess. Click the other player whenever you're ready to switch turns.
+2. Read the clues, type a character name, and press **Guess** (or Enter).
+3. Correct typed guesses earn **one point** automatically. Incorrect guesses can be retried.
+4. Prefer to guess aloud? Select **Reveal** and mark the answer correct or incorrect.
+5. Click the other player whenever you're ready to switch turns.
 
 ## What makes it fun
 
@@ -28,6 +29,7 @@
 | --- | --- |
 | **Two-player or solo play** | Rename players, switch turns manually and track scores. |
 | **Mena's special** | A curated selection of familiar pop-culture characters. |
+| **Type a guess** | Check character names and accepted aliases, or reveal the answer to play aloud. |
 | **Clue only** | Hide the extra hints for a more challenging round. |
 | **Custom pools** | Filter by medium, franchise, role or gender. |
 | **No repeats** | Skip characters you've already seen. |
