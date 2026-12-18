@@ -65,7 +65,7 @@ main{max-width:1160px;margin:auto;padding:23px 28px 32px}
 .score-unit{font-size:.75rem;display:block;color:#5b5d67;margin-top:4px}
 .scorefoot{border-top:1px solid #e2e3e9;padding-top:8px;margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--dim);font-size:.83rem}
 
-.filters{background:var(--sage);border-color:#bfcbb0;box-shadow:var(--shadow)}
+.filters{background:linear-gradient(153deg,var(--sage) 0%,#eaf0e1 48%,#f9fbf6 100%);border-color:#bfcbb0;box-shadow:var(--shadow)}
 .filters .sectionhead{padding-bottom:10px;border-bottom:1px solid #bcc9ae}
 .filters .linkish{color:#004b91}
 .filters .small{color:#465a36}
@@ -95,7 +95,8 @@ select{appearance:none;padding-right:30px;background-image:url("data:image/svg+x
 .point-chip{border:1px solid #c7b9d9;background:var(--white);border-radius:9px 11px 10px 8px;padding:8px 12px;min-width:63px;text-align:center;transform:rotate(4deg);flex:none;box-shadow:0 2px 6px rgba(75,51,110,.11)}
 .point-chip b{display:block;font-family:Nunito,sans-serif;font-size:2rem;line-height:.88;font-weight:700}
 .point-chip span{font-size:.68rem;font-weight:700;letter-spacing:.08em}
-.hint-options{display:flex;justify-content:flex-end;margin:-6px 0 10px}
+.hint-options{display:flex;justify-content:flex-end;align-self:flex-start;flex:none;margin:0}
+.clue-toggle{white-space:nowrap}
 .clue-toggle{display:inline-flex;align-items:center;gap:9px;padding:7px 10px;border:1px solid #c7b9d9;border-radius:100px;color:#555164;background:rgba(255,255,255,.88);font-size:.875rem;font-weight:700;min-height:36px}
 .clue-toggle:hover{background:#fff;border-color:#9d8ab8}
 .toggle-track{position:relative;display:block;width:34px;height:20px;flex:none;background:#d1d1d9;border-radius:100px;transition:background .15s}
@@ -126,6 +127,8 @@ select{appearance:none;padding-right:30px;background-image:url("data:image/svg+x
 .outline:hover{background:#eff3f8}
 .game-bottom{display:flex;justify-content:flex-end;gap:10px;margin:15px 2px 0}
 .answer-box{border-top:1.5px dashed #bcaacc;margin-top:19px;padding:17px 2px 0;animation:reveal .22s ease}
+.answer-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
+.answer-details{min-width:0;flex:1}
 .answer-box h2,.empty-box h2{font-family:Nunito,system-ui,sans-serif;font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:-.025em;line-height:1.12;margin:7px 0;overflow-wrap:anywhere}
 .answer-box p,.empty-box p{font-size:1rem;color:#555164;line-height:1.45;margin:6px 0}
 .answer-label{font-size:.76rem;font-weight:700;color:#624b80;text-transform:uppercase;letter-spacing:.08em}
@@ -213,7 +216,8 @@ dialog .check{margin-top:16px}
  .hint-row{grid-template-columns:94px minmax(0,1fr);gap:9px;padding:8px;min-height:53px}
  .hint-title{font-size:.77rem;padding:7px 6px}.hint-content{font-size:.92rem}
  .turn-label{font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.round-label{font-size:.79rem}
- .hint-options{margin:-4px 0 10px}
+ .clue-toggle{gap:6px;padding:6px 8px;font-size:.76rem;min-height:34px}
+ .answer-heading{gap:10px}
  .hints.clue-only .clue-row{padding:13px;gap:9px}
  .hints.clue-only .hint-content{font-size:1.02rem}
  .reveal-controls{margin-top:15px;gap:7px}
@@ -222,7 +226,7 @@ dialog .check{margin-top:16px}
  .panel.filters{padding:16px}
 }
 @media(max-width:390px){.reveal-controls{grid-template-columns:1fr 1fr}.reveal-controls input{grid-column:1/-1}}
-@media(max-width:350px){.wordmark{font-size:1.7rem}.cardheading h1{font-size:1.85rem}.mystery-icon{width:38px}.hint-row{grid-template-columns:84px minmax(0,1fr)}.hint-content{font-size:.87rem}}
+@media(max-width:350px){.card-top{flex-wrap:wrap}.hint-options{margin-left:auto;order:-1;width:100%}.wordmark{font-size:1.7rem}.cardheading h1{font-size:1.85rem}.mystery-icon{width:38px}.hint-row{grid-template-columns:84px minmax(0,1fr)}.hint-content{font-size:.87rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .filters .sectionhead h2{font-size:1.65rem;letter-spacing:.025em}

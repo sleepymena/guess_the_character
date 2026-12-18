@@ -87,10 +87,6 @@ function renderScores(){
 function renderHeading(title,sub,icon='?'){
   const box=$('cardheading');box.replaceChildren(el('h1','',title),el('p','',sub));document.querySelector('.mystery-icon span').textContent=icon;
 }
-function pointChip(){
-  const p=$('points');p.hidden=!current()||state.finalized;
-  p.replaceChildren(el('b','','1'),el('span','','POINT'));
-}
 function renderHints(){
   const c=current();const box=$('hints');box.replaceChildren();if(!c)return;
   const values=[mediaLabels[c.medium]||c.medium,c.role+' · '+c.gender,c.series,c.clue];
@@ -107,7 +103,13 @@ function btn(label,cls,fn){const b=el('button',cls,label);b.type='button';b.addE
 function renderAnswer(){
   const c=current();const box=$('answer-box');box.replaceChildren();
   const won=state.result==='correct';
-  box.append(el('div','answer-label',state.finalized?(won?'Correct!':'Round complete'):'The answer was'),el('h2','',c.name),el('p','',c.series+' · '+(mediaLabels[c.medium]||c.medium)));
+  const heading=el('div','answer-heading'),details=el('div','answer-details');
+  details.append(el('div','answer-label',state.finalized?(won?'Correct!':'Round complete'):'The answer was'),el('h2','',c.name),el('p','',c.series+' · '+(mediaLabels[c.medium]||c.medium)));
+  heading.append(details);
+  if(!state.finalized||won){
+    const chip=el('div','point-chip');chip.append(el('b','','1'),el('span','','POINT'));heading.append(chip);
+  }
+  box.append(heading);
   const actions=el('div','score-actions');
   if(state.finalized){
     box.append(el('p','',won?state.names[state.scoredPlayer??state.player]+' earned 1 point.':'No points this round.'));
@@ -126,7 +128,7 @@ function renderEmpty(){
   $('hint-options').hidden=true;$('hints').hidden=true;$('guess-controls').hidden=true;$('answer-box').hidden=true;b.hidden=false;
 }
 function render(){
-  renderFilters();renderScores();pointChip();
+  renderFilters();renderScores();
   const turn=$('turn');turn.replaceChildren(el('span','turn-dot'),document.createTextNode(state.names[state.player]+"'s turn"));
   turn.style.color=state.player===1?'var(--plum)':'var(--blue)';
   $('round').textContent='ROUND '+(state.round+(state.finalized?0:1));
