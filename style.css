@@ -2,7 +2,7 @@
 @font-face{font-family:Nunito;src:url("assets/nunito-regular.ttf") format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:Nunito;src:url("assets/nunito-bold.ttf") format("truetype");font-weight:700;font-display:swap}
 :root{
- color-scheme:light;--bg:#f5f5f7;--ink:#1d1d1f;--dim:#62626b;--line:#d6d7df;
+ color-scheme:light;--bg:#fdfbf7;--ink:#1d1d1f;--dim:#62626b;--line:#d6d7df;
  --blue:#0066cc;--primary:#006edb;--primary-hover:#005fbe;--sky:#d6e6f5;
  --plum:#934a66;--rose:#f1d6dc;--sage:#dfe6d0;--lavender:#ddd1eb;--white:#ffffff;
  --shadow:0 3px 14px rgba(30,34,54,.055);
@@ -40,7 +40,7 @@ main{max-width:1160px;margin:auto;padding:23px 28px 32px}
 .panel{border:1px solid var(--line);border-radius:18px;padding:19px;background:var(--white)}
 .sectionhead{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
 .players .sectionhead{margin-bottom:9px}
-.sectionhead h2{font-family:"Cast Marker",Nunito,sans-serif;line-height:1.06;font-size:1.95rem;font-weight:700;letter-spacing:.035em;text-transform:uppercase}
+.sectionhead h2{font-family:Nunito,system-ui,sans-serif;line-height:1.2;font-size:1.35rem;font-weight:700;letter-spacing:0;text-transform:none}
 .linkish{padding:3px 0;color:var(--blue);background:transparent;font-size:.89rem;font-weight:700;white-space:nowrap}
 .linkish:hover{text-decoration:underline}
 .players{padding:13px 18px;margin-bottom:15px;box-shadow:var(--shadow)}
@@ -199,7 +199,7 @@ dialog .check{margin-top:16px}
  .header-buttons{gap:5px}.quiet{padding:8px 9px;font-size:.77rem}
  main{padding:16px 13px 30px}
  .players{padding:12px;margin-bottom:14px}
- .sectionhead h2{font-size:1.7rem}.sectionhead{margin-bottom:11px}
+ .sectionhead h2{font-size:1.2rem}.sectionhead{margin-bottom:11px}
  #scorecards{gap:7px}
  .scorecard{grid-template-columns:minmax(0,1fr) auto;gap:7px;min-height:78px;padding:10px 9px}
  .scorecard.active{padding:9px 8px}
@@ -229,4 +229,4 @@ dialog .check{margin-top:16px}
 @media(max-width:350px){.card-top{flex-wrap:wrap}.hint-options{margin-left:auto;order:-1;width:100%}.wordmark{font-size:1.7rem}.cardheading h1{font-size:1.85rem}.mystery-icon{width:38px}.hint-row{grid-template-columns:84px minmax(0,1fr)}.hint-content{font-size:.87rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-.filters .sectionhead h2{font-size:1.65rem;letter-spacing:.025em}
+.filters .sectionhead h2{font-size:1.25rem;letter-spacing:0}
